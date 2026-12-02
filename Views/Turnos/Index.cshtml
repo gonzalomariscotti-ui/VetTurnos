@@ -1,0 +1,110 @@
+@model List<VetTurnosApp.Models.Turno>
+@{
+    Layout = null;
+    bool esAdmin = ViewBag.Rol == "Admin";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Turnos - VetTurnos</title>
+    <link rel="stylesheet" href="~/css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>@(esAdmin ? "VetTurnos - Panel Administrador" : "VetTurnos - Mis Turnos")</h1>
+        <nav>
+            <ul>
+                @if (esAdmin)
+                {
+                    <li><a href="/Turnos/Index">Todos los Turnos</a></li>
+                }
+                else
+                {
+                    <li><a href="/Turnos/Index">Mis Turnos</a></li>
+                    <li><a href="/Turnos/Create">Solicitar Nuevo Turno</a></li>
+                }
+                <li><a href="/Account/Logout">Cerrar Sesión (@ViewBag.UsuarioNombre)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contenedor-amplio">
+        <h2>@(esAdmin ? "Listado General de Pacientes" : "Mis Turnos Solicitados")</h2>
+
+        @if (Model.Count == 0)
+        {
+            <div class="contenedor">
+                <p>No hay turnos registrados por el momento.</p>
+            </div>
+        }
+
+        @foreach (var item in Model)
+        {
+            <article class="tarjeta-turno @(item.EsUrgencia && item.Estado == "Pendiente" ? "tarjeta-urgencia" : "")">
+                <figure>
+                    <img src="@item.Especialista.ImagenUrl" alt="@item.Especialista.NombreCompleto">
+                    <figcaption>@item.Especialista.Especialidad</figcaption>
+                </figure>
+
+                <div class="info-turno">
+                    <div class="encabezado-tarjeta">
+                        <h3>Paciente: @item.Mascota.Nombre (@item.Mascota.Raza - @item.Mascota.Peso kg)</h3>
+                        <span class="badge badge-@item.Estado.ToLower()">@item.Estado</span>
+                        @if (item.EsUrgencia)
+                        {
+                            <span class="badge badge-urgencia">URGENCIA</span>
+                        }
+                    </div>
+
+                    <p><strong>Dueño:</strong> @item.Usuario.NombreCompleto (@item.Usuario.Email) | <strong>Edad:</strong> @item.Mascota.Edad años</p>
+                    <p><strong>Fecha y Hora:</strong> @item.Fecha.ToString("dd/MM/yyyy") a las @item.Hora hs</p>
+                    <p><strong>Especialista Derivado:</strong> @item.Especialista.NombreCompleto (Tel: @item.Especialista.Telefono)</p>
+                    <p><strong>Valor de Consulta:</strong> $@item.CostoTotal.ToString("N0")</p>
+
+                    @if (item.EsUrgencia && !string.IsNullOrEmpty(item.ComentarioUrgencia))
+                    {
+                        <div class="caja-urgencia-detalle">
+                            <strong>Motivo de Urgencia del Dueño:</strong> @item.ComentarioUrgencia
+                        </div>
+                    }
+
+                    @if (item.Estado == "Atendido")
+                    {
+                        <div class="caja-diagnostico">
+                            <strong>Diagnóstico / Indicaciones:</strong> @item.ObservacionesMedico
+                        </div>
+                    }
+
+                    @if (esAdmin)
+                    {
+                        <hr>
+                        @if (item.Estado == "Pendiente")
+                        {
+                            <form action="/Turnos/MarcarAtendido/@item.Id" method="post" class="form-atencion">
+                                <input type="text" name="observacionesMedico" placeholder="Escribir diagnóstico o indicaciones..." required>
+                                <input type="submit" class="btn-atendido" value="Marcar Atendido">
+                            </form>
+                        }
+
+                        <div class="acciones-secundarias">
+                            @if (item.Estado == "Pendiente")
+                            {
+                                <a href="/Turnos/Edit/@item.Id" class="btn-editar">Reprogramar</a>
+                            }
+
+                            <form action="/Turnos/Remover/@item.Id" method="post" class="form-inline">
+                                <input type="submit" class="btn-eliminar" value="Remover Turno">
+                            </form>
+                        </div>
+                    }
+                </div>
+            </article>
+        }
+    </section>
+
+    <footer>
+        <small>VetTurnos &copy; 2026</small>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+@model VetTurnosApp.Models.Mascota
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Solicitar Turno - VetTurnos</title>
+    <link rel="stylesheet" href="~/css/estilos.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/js/turnos.js"></script>
+</head>
+<body>
+    <header>
+        <h1>VetTurnos</h1>
+        <nav>
+            <ul>
+                <li><a href="/Turnos/Index">Mis Turnos</a></li>
+                <li><a href="/Turnos/Create">Solicitar Turno</a></li>
+                <li><a href="/Account/Logout">Cerrar Sesión (@ViewBag.UsuarioNombre)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contenedor">
+        <h2>Registrar Paciente y Solicitar Turno</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alerta-error">@ViewBag.Error</div>
+        }
+
+        <form action="/Turnos/Create" method="post" id="formTurno">
+            <label for="Nombre">Nombre del Perro:</label>
+            <input type="text" id="Nombre" name="Nombre" value="@Model?.Nombre" required autofocus>
+
+            <label for="Raza">Raza:</label>
+            <input type="text" id="Raza" name="Raza" list="razasList" value="@Model?.Raza" required>
+            <datalist id="razasList">
+                <option value="Mestizo"></option>
+                <option value="Labrador"></option>
+                <option value="Caniche"></option>
+                <option value="Bulldog Francés"></option>
+                <option value="Ovejero Alemán"></option>
+                <option value="Golden Retriever"></option>
+            </datalist>
+
+            <label for="Peso">Peso (kg):</label>
+            <input type="number" id="Peso" name="Peso" min="0.5" max="120" step="0.5" value="@Model?.Peso" required>
+
+            <label for="Edad">Edad (años):</label>
+            <input type="number" id="Edad" name="Edad" min="0" max="30" value="@Model?.Edad" required>
+
+            <label for="motivoConsulta">Problema o Motivo:</label>
+            <select id="motivoConsulta" name="motivoConsulta" required>
+                <option value="">-- Seleccioná una opción --</option>
+                <option value="piel">Picazón, alergia o caída de pelo</option>
+                <option value="huesos">Renguea, dolor articular o golpes</option>
+                <option value="digestivo">Vómitos, diarrea o falta de apetito</option>
+                <option value="general">Control general o vacunación</option>
+            </select>
+
+            <figure id="previewEspecialista" class="oculto">
+                <img id="imgEspecialista" src="" alt="Especialista asignado">
+                <figcaption id="textoEspecialista"></figcaption>
+            </figure>
+
+            <label for="fecha">Fecha del Turno:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="hora">Horario:</label>
+            <select id="hora" name="hora" required>
+                <option value="09:00">09:00 hs</option>
+                <option value="10:00">10:00 hs</option>
+                <option value="11:00">11:00 hs</option>
+                <option value="14:00">14:00 hs</option>
+                <option value="15:00">15:00 hs</option>
+                <option value="16:00">16:00 hs</option>
+                <option value="17:00">17:00 hs</option>
+            </select>
+
+            <label class="check-urgencia">
+                <input type="checkbox" id="esUrgencia" name="esUrgencia" value="true">
+                Es una urgencia médica (+$8.000 adicional de guardia)
+            </label>
+
+            <div id="bloqueUrgencia" class="oculto">
+                <label for="comentarioUrgencia">Detalle de la urgencia (qué tiene el perro):</label>
+                <textarea id="comentarioUrgencia" name="comentarioUrgencia" rows="3" placeholder="Explicá qué le pasa y por qué necesita atención urgente..."></textarea>
+            </div>
+
+            <div class="caja-presupuesto">
+                <strong>Tarifa estimada:</strong> $<span id="montoEstimado">15000</span>
+            </div>
+
+            <input type="submit" value="Confirmar y Derivar">
+        </form>
+    </section>
+
+    <footer>
+        <small>VetTurnos &copy; 2026</small>
+    </footer>
+</body>
+</html>

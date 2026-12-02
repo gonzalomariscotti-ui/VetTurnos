@@ -1,0 +1,55 @@
+@model VetTurnosApp.Models.Turno
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reprogramar Turno - VetTurnos</title>
+    <link rel="stylesheet" href="~/css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>VetTurnos</h1>
+        <nav>
+            <ul>
+                <li><a href="/Turnos/Index">Ver Turnos Asignados</a></li>
+                <li><a href="/Turnos/Create">Nuevo Turno</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contenedor">
+        <h2>Reprogramar Turno de @Model.Mascota.Nombre</h2>
+        <p><strong>Especialista:</strong> @Model.Especialista.NombreCompleto (@Model.Especialista.Especialidad)</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alerta-error">@ViewBag.Error</div>
+        }
+
+        <form action="/Turnos/Edit/@Model.Id" method="post">
+            <label for="fecha">Nueva Fecha:</label>
+            <input type="date" id="fecha" name="fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" required>
+
+            <label for="hora">Nuevo Horario:</label>
+            <select id="hora" name="hora" required>
+                <option value="09:00" selected="@(Model.Hora == "09:00")">09:00 hs</option>
+                <option value="10:00" selected="@(Model.Hora == "10:00")">10:00 hs</option>
+                <option value="11:00" selected="@(Model.Hora == "11:00")">11:00 hs</option>
+                <option value="14:00" selected="@(Model.Hora == "14:00")">14:00 hs</option>
+                <option value="15:00" selected="@(Model.Hora == "15:00")">15:00 hs</option>
+                <option value="16:00" selected="@(Model.Hora == "16:00")">16:00 hs</option>
+                <option value="17:00" selected="@(Model.Hora == "17:00")">17:00 hs</option>
+            </select>
+
+            <input type="submit" value="Guardar Cambios">
+        </form>
+    </section>
+
+    <footer>
+        <small>VetTurnos &copy; 2026</small>
+    </footer>
+</body>
+</html>

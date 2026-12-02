@@ -1,0 +1,361 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+header {
+    background-color: #2c7a7b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 10px 0 0 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 550px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contenedor-amplio {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="submit"] {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #2c7a7b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #235e5f;
+}
+
+.check-urgencia {
+    margin-top: 18px;
+    color: #c53030;
+    cursor: pointer;
+}
+
+.caja-presupuesto {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #edf2f7;
+    border-left: 4px solid #2c7a7b;
+    font-size: 16px;
+}
+
+.alerta-error {
+    background-color: #fed7d7;
+    color: #9b2c2c;
+    border: 1px solid #fc8181;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}
+
+#previewEspecialista {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #e6fffa;
+    border: 1px solid #2c7a7b;
+    text-align: center;
+}
+
+#previewEspecialista img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #2c7a7b;
+}
+
+.tarjeta-turno {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.tarjeta-urgencia {
+    border-left: 6px solid #e53e3e;
+    background-color: #fff5f5;
+}
+
+.tarjeta-cancelada {
+    opacity: 0.65;
+    background-color: #edf2f7;
+}
+
+.tarjeta-turno figure {
+    float: left;
+    width: 150px;
+    margin: 0 20px 0 0;
+    text-align: center;
+}
+
+.tarjeta-turno figure img {
+    width: 130px;
+    height: 130px;
+    border: 2px solid #2c7a7b;
+    border-radius: 8px;
+}
+
+.info-turno {
+    overflow: hidden;
+}
+
+.encabezado-tarjeta h3 {
+    display: inline-block;
+    margin: 0 10px 10px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    vertical-align: middle;
+}
+
+.badge-pendiente {
+    background-color: #d69e2e;
+}
+
+.badge-atendido {
+    background-color: #2f855a;
+}
+
+.badge-cancelado {
+    background-color: #718096;
+}
+
+.badge-urgencia {
+    background-color: #c53030;
+}
+
+.caja-diagnostico {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #f0fff4;
+    border-left: 4px solid #2f855a;
+}
+
+.form-atencion {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-atencion input[type="text"] {
+    margin-top: 0;
+    flex: 1;
+}
+
+.btn-atendido {
+    background-color: #2f855a !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 10px 15px !important;
+}
+
+.btn-atendido:hover {
+    background-color: #276749 !important;
+}
+
+.acciones-secundarias {
+    margin-top: 10px;
+}
+
+.form-inline {
+    display: inline-block;
+}
+
+.btn-editar {
+    display: inline-block;
+    background-color: #3182ce;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.btn-editar:hover {
+    background-color: #2b6cb0;
+}
+
+.btn-eliminar {
+    background-color: #c53030 !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 8px 15px !important;
+    font-size: 13px;
+}
+
+.btn-eliminar:hover {
+    background-color: #9b2c2c !important;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    clear: both;
+}
+
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.link-auth {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.link-auth a {
+    color: #2c7a7b;
+    font-weight: bold;
+}
+
+.info-demo {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #edf2f7;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+}
+
+#bloqueUrgencia {
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 4px;
+}
+
+.caja-urgencia-detalle {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #fff5f5;
+    border-left: 4px solid #c53030;
+    color: #742a2a;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: transparent;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
+                      url('/images/portada.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px);
+    transform: scale(1.06);
+    z-index: -1;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 550px;
+    margin: 30px auto;
+    background-color: rgba(255, 255, 255, 0.94);
+    padding: 25px;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-turno {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
